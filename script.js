@@ -279,8 +279,4 @@ themeToggle.addEventListener('click', () => {
   localStorage.setItem('imagehub-theme', dark ? 'dark' : 'light');
 });
 
-document.getElementById('loginBtn').addEventListener('click', () => {
-  notify('Em breve: entre para salvar suas imagens favoritas.');
-});
-
 searchImages();
