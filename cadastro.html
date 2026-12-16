@@ -34,24 +34,25 @@
             font-family: 'DM Sans', sans-serif;
             background: #f7f6fb;
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 35px;
+            align-items: stretch;
+            justify-content: stretch;
         }
 
         /* CARD PRINCIPAL */
 
         .login-container {
             width: 100%;
-            max-width: 1000px;
-            min-height: 680px;
+            max-width: none;
+            min-height: 100vh;
+            min-height: 100dvh;
             display: grid;
             grid-template-columns: 1fr 1fr;
             background: white;
-            border-radius: 24px;
+            border-radius: 0;
             overflow: hidden;
-            box-shadow: 0 20px 70px rgba(43, 0, 87, 0.09);
+            box-shadow: none;
         }
 
         /* PAINEL ESQUERDO */
@@ -338,17 +339,9 @@
             line-height: 1.8;
         }
 
-        /* RESPONSIVIDADE */
-
         @media (max-width: 850px) {
-            body {
-                padding: 20px;
-            }
-
             .login-container {
                 grid-template-columns: 1fr;
-                max-width: 520px;
-                min-height: auto;
             }
 
             .welcome-panel {
@@ -372,36 +365,65 @@
             }
 
             .form-panel {
-                padding: 35px 30px;
+                padding: 30px;
             }
         }
 
         @media (max-width: 480px) {
-            body {
-                padding: 0;
-                background: white;
-            }
-
-            .login-container {
-                border-radius: 0;
-                box-shadow: none;
-            }
-
             .welcome-panel {
                 padding: 25px;
-            }
-
-            .image-preview {
-                height: 120px;
             }
 
             .form-panel {
                 padding: 30px 25px;
             }
+        }
 
-            .form-heading h2 {
-                font-size: 25px;
-            }
+        /* TEMAS CLARO/ESCURO */
+
+        body.dark-auth {
+            background: #11121e;
+            color: #f4f3fc;
+        }
+
+        body.dark-auth .login-container {
+            background: #171827;
+            box-shadow: 0 20px 70px rgba(0, 0, 0, .28);
+        }
+
+        body.dark-auth .form-panel {
+            background: #171827;
+        }
+
+        body.dark-auth .form-heading h2,
+        body.dark-auth .input-group label {
+            color: #f4f3fc;
+        }
+
+        body.dark-auth .form-heading p,
+        body.dark-auth .register,
+        body.dark-auth .terms,
+        body.dark-auth .separator {
+            color: #b5b6c7;
+        }
+
+        body.dark-auth .input-group input {
+            border-color: #34364a;
+            background: #11121e;
+            color: #f4f3fc;
+        }
+
+        body.dark-auth .input-group input::placeholder {
+            color: #85879d;
+        }
+
+        body.dark-auth .remember {
+            color: #b5b6c7;
+        }
+
+        body.dark-auth .separator::before,
+        body.dark-auth .separator::after {
+            background: #34364a;
         }
     </style>
 </head>
@@ -523,6 +545,19 @@
 
     </main>
 
+    <script>
+        function syncCadastroTheme() {
+            document.body.classList.toggle('dark-auth', localStorage.getItem('imagehub-theme') === 'dark');
+        }
+
+        syncCadastroTheme();
+
+        window.addEventListener('storage', event => {
+            if (event.key === 'imagehub-theme') syncCadastroTheme();
+        });
+
+        window.addEventListener('pageshow', syncCadastroTheme);
+    </script>
 </body>
 
 </html>
