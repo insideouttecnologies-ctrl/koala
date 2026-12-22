@@ -347,6 +347,11 @@ async function searchImages({ append = false } = {}) {
       headers: { Accept: 'application/json' }
     });
 
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      throw new Error('A API de imagens não está disponível nesta hospedagem. O GitHub Pages publica apenas os arquivos estáticos; publique também o servidor Python em um serviço com backend.');
+    }
+
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || `Unsplash respondeu ${response.status}`);
     if (requestController !== controller) return;
