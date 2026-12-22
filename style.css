@@ -588,6 +588,39 @@ button {
   padding: 0;
 }
 
+.mobile-favorites {
+  display: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  transition: color .16s, background .16s, transform .16s;
+}
+
+.mobile-favorites:hover {
+  color: #ff5a7a;
+  background: #fff0f3;
+  transform: translateY(-1px);
+}
+
+.mobile-favorites:focus-visible {
+  outline: 3px solid #c5b5ff;
+  outline-offset: 2px;
+}
+
+.dark .mobile-favorites {
+  color: #f4f3fc;
+}
+
+.dark .mobile-favorites:hover {
+  color: #ff7891;
+  background: #33202a;
+}
+
 .dark .nav-favorites {
   color: #f4f3fc;
 }
@@ -778,6 +811,10 @@ body.dark {
 
   .nav {
     display: none;
+  }
+
+  .mobile-favorites {
+    display: grid;
   }
 
   .actions {

@@ -409,6 +409,7 @@ function showFavorites() {
 }
 
 document.getElementById('favoritesBtn').addEventListener('click', showFavorites);
+document.getElementById('mobileFavoritesBtn').addEventListener('click', showFavorites);
 
 document.getElementById('searchForm').addEventListener('submit', event => {
   event.preventDefault();
