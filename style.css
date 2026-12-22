@@ -625,6 +625,39 @@ button {
   color: #f4f3fc;
 }
 
+.mobile-about {
+  display: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  transition: color .16s, background .16s, transform .16s;
+}
+
+.mobile-about:hover {
+  color: var(--purple);
+  background: #f1ecff;
+  transform: translateY(-1px);
+}
+
+.mobile-about:focus-visible {
+  outline: 3px solid #c5b5ff;
+  outline-offset: 2px;
+}
+
+.dark .mobile-about {
+  color: #f4f3fc;
+}
+
+.dark .mobile-about:hover {
+  color: #c7b4ff;
+  background: #2a2340;
+}
+
 @media (max-width: 560px) {
   .view-more {
     left: 14px;
@@ -661,6 +694,9 @@ button {
     font-size: 10px;
   }
 
+  .mobile-about {
+    display: grid;
+  }
 }
 
 .download:hover, .login:hover, .search-submit:hover {

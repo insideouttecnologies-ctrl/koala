@@ -486,4 +486,10 @@ aboutModal?.addEventListener('click', event => {
   if (event.target === aboutModal) aboutModal.close();
 });
 
+const mobileAboutBtn = document.getElementById('mobileAboutBtn');
+
+mobileAboutBtn?.addEventListener('click', () => {
+  aboutModal?.showModal();
+});
+
 searchImages();
