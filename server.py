@@ -9,7 +9,6 @@ from urllib.error import HTTPError, URLError
 
 ROOT = Path(__file__).resolve().parent
 
-
 def load_dotenv():
     env_file = ROOT / '.env'
     if not env_file.exists():
