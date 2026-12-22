@@ -144,8 +144,8 @@ class KoalaHandler(SimpleHTTPRequestHandler):
 
 if __name__ == '__main__':
     port = int(os.getenv('PORT', '5500'))
-    server = ThreadingHTTPServer(('127.0.0.1', port), KoalaHandler)
-    print(f'Koala disponível em http://127.0.0.1:{port}')
+    server = ThreadingHTTPServer(('0.0.0.0', port), KoalaHandler)
+    print(f'Koala disponível na porta {port}')
     try:
         server.serve_forever()
     except KeyboardInterrupt:

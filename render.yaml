@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: koala
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: UNSPLASH_ACCESS_KEY
+        sync: false
